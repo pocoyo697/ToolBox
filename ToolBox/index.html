@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToolBox — полезные инструменты</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b0d14;
+    color: #f1f3fa;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    background: #11141f;
+    border-bottom: 1px solid #242839;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #8b7cff;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #b9bfd1;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #9b8cff;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px 55px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #927dff;
+}
+
+.hero p {
+    color: #9ba3b8;
+    font-size: 17px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.section-title {
+    font-size: 26px;
+    margin: 35px 0 20px;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #151927;
+    border: 1px solid #272d40;
+    padding: 23px;
+    border-radius: 16px;
+    transition: .2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #8876ff;
+}
+
+.card h3 {
+    margin: 12px 0;
+}
+
+.card p {
+    color: #9ba3b8;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.emoji {
+    font-size: 30px;
+}
+
+input, textarea, select {
+    width: 100%;
+    background: #0e1220;
+    color: white;
+    border: 1px solid #343b52;
+    border-radius: 9px;
+    padding: 12px;
+    margin-top: 12px;
+    font-size: 15px;
+    outline: none;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+button {
+    background: #7965f5;
+    color: white;
+    border: none;
+    padding: 12px 17px;
+    border-radius: 9px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+button:hover {
+    background: #9585ff;
+}
+
+.result {
+    margin-top: 12px;
+    color: #a99cff;
+    overflow-wrap: anywhere;
+}
+
+.shop {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.product {
+    background: #151927;
+    border: 1px solid #272d40;
+    border-radius: 16px;
+    padding: 23px;
+}
+
+.product-art {
+    height: 125px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #5141a5, #182c57);
+    display: grid;
+    place-items: center;
+    font-size: 45px;
+    margin-bottom: 17px;
+}
+
+.price {
+    color: #a99cff;
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    color: #747d94;
+    padding: 45px 15px;
+    margin-top: 60px;
+    border-top: 1px solid #252a3b;
+}
+
+.cart-count {
+    color: #a99cff;
+    font-weight: bold;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 0 15px;
+        height: auto;
+        min-height: 75px;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    nav {
+        gap: 14px;
+        font-size: 13px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        padding-top: 50px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ToolBox.</div>
+    <nav>
+        <a href="#tools">Инструменты</a>
+        <a href="#shop">Магазин</a>
+        <a href="#about">О сайте</a>
+        <a href="#shop">Корзина <span class="cart-count" id="cartCount">0</span></a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Твои инструменты <span>в одном месте</span></h1>
+    <p>Полезные онлайн-инструменты и цифровые материалы.</p>
+</section>
+
+<main class="container">
+
+<h2 class="section-title" id="tools">🛠 Полезные инструменты</h2>
+
+<div class="tools">
+
+    <div class="card">
+        <div class="emoji">🧮</div>
+        <h3>Калькулятор</h3>
+        <p>Вычисляй математические выражения.</p>
+        <input id="calcInput" placeholder="Например: 25*4+10">
+        <button onclick="calculate()">Посчитать</button>
+        <div class="result" id="calcResult"></div>
+    </div>
+
+    <div class="card">
+        <div class="emoji">📝</div>
+        <h3>Счётчик текста</h3>
+        <p>Считай слова, символы и символы без пробелов.</p>
+        <textarea id="textInput" placeholder="Введи свой текст..."></textarea>
+        <div class="result" id="textResult">
+            Слов: 0 | Символов: 0
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="emoji">🔐</div>
+        <h3>Генератор паролей</h3>
+        <p>Создавай случайные пароли.</p>
+        <input id="passLength" type="number" min="8" max="40" value="16">
+        <button onclick="generatePassword()">Создать пароль</button>
+        <div class="result" id="passResult"></div>
+        <button onclick="copyPassword()">Копировать</button>
+    </div>
+
+    <div class="card">
+        <div class="emoji">📏</div>
+        <h3>Конвертер длины</h3>
+        <p>Переводи метры в сантиметры и километры.</p>
+        <input id="meters" type="number" placeholder="Количество метров">
+        <select id="unit">
+            <option value="cm">Сантиметры</option>
+            <option value="km">Километры</option>
+            <option value="mm">Миллиметры</option>
+        </select>
+        <button onclick="convert()">Конвертировать</button>
+        <div class="result" id="convertResult"></div>
+    </div>
+
+</div>
+
+<h2 class="section-title" id="shop">🛍 Магазин материалов</h2>
+<p style="color:#9ba3b8; margin-bottom:20px">
+    Покупай полезные цифровые материалы.
+</p>
+
+<div class="shop" id="products"></div>
+
+<div class="card" style="margin-top:25px">
+    <h3>🛒 Твоя корзина</h3>
+    <div id="cartItems" class="result">Корзина пустая.</div>
+    <button onclick="checkout()">Оформить заказ</button>
+</div>
+
+<h2 class="section-title" id="about">💜 О ToolBox</h2>
+<div class="card">
+    <h3>Всё необходимое в одном месте</h3>
+    <p>
+        ToolBox — сайт с бесплатными инструментами
+        и магазином цифровых материалов.
+        Мы постоянно добавляем новые возможности.
+    </p>
+</div>
+
+</main>
+
+<footer>
+    © 2026 ToolBox. Все права защищены.
+    <p style="margin-top:10px">Создано с помощью HTML, CSS и JavaScript.</p>
+</footer>
+
+<script>
+
+// КАЛЬКУЛЯТОР
+function calculate() {
+    const value = document.getElementById("calcInput").value.trim();
+    const result = document.getElementById("calcResult");
+
+    if (!value || !/^[0-9+\-*/().\s]+$/.test(value)) {
+        result.textContent = "Введи правильное выражение.";
+        return;
+    }
+
+    try {
+        const answer = Function('"use strict"; return (' + value + ')')();
+
+        result.textContent =
+            Number.isFinite(answer) ? "Ответ: " + answer : "Ошибка вычисления";
+    } catch {
+        result.textContent = "Неправильное выражение.";
+    }
+}
+
+// СЧЁТЧИК ТЕКСТА
+document.getElementById("textInput").addEventListener("input", function() {
+    const text = this.value;
+    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    const chars = text.length;
+    const noSpaces = text.replace(/\s/g, "").length;
+
+    document.getElementById("textResult").textContent =
+        `Слов: ${words} | Символов: ${chars} | Без пробелов: ${noSpaces}`;
+});
+
+// ГЕНЕРАТОР ПАРОЛЕЙ
+let currentPassword = "";
+
+function generatePassword() {
+    let length = Number(document.getElementById("passLength").value);
+
+    if (!Number.isInteger(length) || length < 8 || length > 40) {
+        document.getElementById("passResult").textContent =
+            "Выбери длину от 8 до 40.";
+        return;
+    }
+
+    const chars =
+        "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%";
+
+    const random = new Uint32Array(length);
+    crypto.getRandomValues(random);
+
+    currentPassword = Array.from(random)
+        .map(n => chars[n % chars.length])
+        .join("");
+
+    document.getElementById("passResult").textContent = currentPassword;
+}
+
+function copyPassword() {
+    if (!currentPassword) return;
+
+    navigator.clipboard.writeText(currentPassword)
+        .then(() => alert("Пароль скопирован!"))
+        .catch(() => alert("Не удалось скопировать пароль."));
+}
+
+// КОНВЕРТЕР
+function convert() {
+    const meters = Number(document.getElementById("meters").value);
+    const unit = document.getElementById("unit").value;
+
+    if (document.getElementById("meters").value.trim() === "" ||
+        !Number.isFinite(meters)) {
+        document.getElementById("convertResult").textContent =
+            "Введи число.";
+        return;
+    }
+
+    let answer;
+
+    if (unit === "cm") answer = meters * 100;
+    if (unit === "km") answer = meters / 1000;
+    if (unit === "mm") answer = meters * 1000;
+
+    document.getElementById("convertResult").textContent =
+        "Результат: " + answer + " " + unit;
+}
+
+// ТОВАРЫ МАГАЗИНА
+// Здесь можно менять названия, описания и цены.
+
+const products = [
+    {
+        id: 1,
+        name: "Планер на каждый день",
+        description: "Шаблон для планирования дел и задач.",
+        price: 99,
+        emoji: "📅"
+    },
+    {
+        id: 2,
+        name: "Набор обоев",
+        description: "Коллекция авторских обоев для рабочего стола.",
+        price: 149,
+        emoji: "🌌"
+    },
+    {
+        id: 3,
+        name: "Шаблон заметок",
+        description: "Удобный шаблон для хранения идей.",
+        price: 79,
+        emoji: "📒"
+    }
+];
+
+let cart = [];
+
+function showProducts() {
+    const container = document.getElementById("products");
+
+    container.innerHTML = products.map(product => `
+        <div class="product">
+            <div class="product-art">${product.emoji}</div>
+            <h3>${product.name}</h3>
+            <p style="color:#9ba3b8; margin-top:10px">
+                ${product.description}
+            </p>
+            <div class="price">${product.price} грн</div>
+            <button onclick="addToCart(${product.id})">
+                В корзину
+            </button>
+        </div>
+    `).join("");
+}
+
+function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+
+    cart.push(product);
+    updateCart();
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function updateCart() {
+    document.getElementById("cartCount").textContent = cart.length;
+
+    const container = document.getElementById("cartItems");
+
+    if (cart.length === 0) {
+        container.textContent = "Корзина пустая.";
+        return;
+    }
+
+    let total = 0;
+
+    container.innerHTML = cart.map((product, index) => {
+        total += product.price;
+
+        return `
+            <p style="margin:10px 0">
+                ${product.name} — ${product.price} грн
+                <button onclick="removeFromCart(${index})">
+                    Удалить
+                </button>
+            </p>
+        `;
+    }).join("");
+
+    container.innerHTML +=
+        `<h3 style="margin-top:15px">Итого: ${total} грн</h3>`;
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        alert("Сначала добавь товар в корзину.");
+        return;
+    }
+
+    alert(
+        "Это демонстрационный магазин. Реальная оплата пока не подключена. " +
+        "Для приёма заказов и оплаты нужно настроить платёжный сервис."
+    );
+}
+
+showProducts();
+updateCart();
+
+</script>
+
+</body>
+</html>
